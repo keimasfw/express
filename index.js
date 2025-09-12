@@ -1,4 +1,16 @@
 import express from 'express'
+import { Pool } from 'pg'
+ 
+const db = new Pool({
+  user: 'postgres',
+  password: 'root',
+  host: 'localhost',
+  port: 5432,
+  database: 'b62',
+  max: 20,
+})
+
+
 const app = express();
 const port = 3000;
 
@@ -7,6 +19,8 @@ app.set("views", "src/views");
 
 app.use("/assets", express.static("src/assets"));
 app.use(express.urlencoded({ extended: false }));
+// req => dari client ke server
+// res => dari server ke client
 
 app.get("/contact", contact); //render
 app.post("/contact", handleContact); //handle submit data
@@ -38,8 +52,10 @@ app.listen(port, () => {
   ];
   
 
-function home(req, res) {
-  res.render("index", { data });
+async function home(req, res) {
+  const query = `SELECT * FROM human`
+  const result = await db.query(query)
+  res.render("index", {result});
 }
 
 function contact(req, res) {
@@ -47,9 +63,9 @@ function contact(req, res) {
   res.render("contact", { phoneNumber });
 }
 
-let accounts = [];
 
-function handleContact(req, res) {
+
+async function handleContact(req, res) {
  
   //let name = req.body.name;
   //let password = req.body.password;
@@ -60,8 +76,15 @@ function handleContact(req, res) {
     name,
     password,
   };
-  accounts.push(account);
-  console.log(accounts);
+  // //accounts.push(account);
+  const query = `INSERT INTO human(name) VALUES ('${account.name}')`;
+  // const query = 'SELECT * FROM person';
+  const result = await db.query(query);
+  //console.log(result);
+  
+
+   res.redirect("/");
+  
   }
 
 function portofolioDetail(req, res) {

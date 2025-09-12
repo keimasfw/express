@@ -8,10 +8,11 @@
 </head>
 <body>
     <p>This Homepage</p>
-    <a href="/portofolio/2">click here</a>
+    <a href="/contact">click here</a>
 
-    {{#each data}}
-        <p>{{this.id}} - {{this.title}} - <a href="/portofolio/{{this.id}} ">click here</a></p>
+    {{#each result.rows}}
+        <p>{{this.name}}
+            <a href="/portofolio/{{this.id}} ">click here</a></p>
     {{/each}}
 
     {{!-- for (let i=0; i<data.length; i++){
